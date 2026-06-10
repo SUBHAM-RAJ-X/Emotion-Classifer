@@ -1,0 +1,47 @@
+Emotion Classifier — Happy vs Sad
+===================================
+
+This image classification model detects whether a person in a photo looks happy or sad.
+
+HOW TO RUN
+----------
+1. Install dependencies:
+   pip install opencv-python tensorflow gradio matplotlib numpy
+
+2. Place your training images in:
+   images/happy/  ← happy person images
+   images/sad/    ← sad person images
+
+3. Run code.ipynb (top to bottom) to:
+   - Clean and load the dataset
+   - Build and train the CNN model
+   - Evaluate on the test set
+   - Save the model to models/image_classifier.h5
+   - Launch the Gradio demo
+
+4. Alternatively, run final.ipynb to just load the saved model and launch the demo.
+
+BUGS FIXED
+----------
+1. Wrong pip package: 'opencv' → 'opencv-python'
+2. numpy imported too late (caused import errors in final.ipynb)
+3. Model filename mismatch: saved as 'imageclassifier.h5' but loaded as
+   'image_classifier.h5' — now consistent everywhere as 'image_classifier.h5'
+4. Undefined variable 'new_model' in final.ipynb → replaced with 'model'
+5. Deprecated Gradio API: gr.inputs.Image → gr.Image (updated to modern API)
+6. Added missing MaxPooling2D after the 3rd Conv2D layer
+7. Added Dropout(0.3) layer to reduce overfitting
+8. Added EarlyStopping callback to stop training when val_loss stops improving
+9. Added os.makedirs('models', exist_ok=True) before saving the model
+10. Added a clear FileNotFoundError message in final.ipynb if model is missing
+
+TECH NOTES
+----------
+- cv2.imread(path)                        loads an image from disk
+- imghdr.what(path)                       detects the real file format
+- tf.keras.utils.image_dataset_from_directory()  loads a folder of images as a dataset
+- data.map(lambda x, y: (x/255, y))      normalizes pixel values to [0, 1]
+- Sequential model with Conv2D + MaxPooling → Flatten → Dense (CNN architecture)
+- activation=relu: max(0, x) for hidden layers
+- activation=sigmoid: outputs a probability between 0 and 1 for binary classification
+- Label convention: 0 = happy, 1 = sad (alphabetical folder ordering by TensorFlow)
